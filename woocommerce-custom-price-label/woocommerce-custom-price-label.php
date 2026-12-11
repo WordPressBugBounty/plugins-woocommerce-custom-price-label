@@ -3,7 +3,7 @@
 Plugin Name: Custom Price Labels for WooCommerce
 Plugin URI: https://wpwham.com/products/custom-price-labels-for-woocommerce/
 Description: Create any custom price label for any WooCommerce product.
-Version: 2.5.15
+Version: 2.5.16
 Author: WP Wham
 Author URI: https://wpwham.com
 Text Domain: woocommerce-custom-price-label
@@ -44,7 +44,7 @@ if ( ! class_exists( 'Woocommerce_Custom_Price_Label' ) ) :
  * Main Woocommerce_Custom_Price_Label Class
  *
  * @class   Woocommerce_Custom_Price_Label
- * @version 2.5.15
+ * @version 2.5.16
  */
 final class Woocommerce_Custom_Price_Label {
 
@@ -56,7 +56,7 @@ final class Woocommerce_Custom_Price_Label {
 	 * @var   string
 	 * @since 2.1.1
 	 */
-	public $version = '2.5.15';
+	public $version = '2.5.16';
 
 	/**
 	 * @var Woocommerce_Custom_Price_Label The single instance of the class

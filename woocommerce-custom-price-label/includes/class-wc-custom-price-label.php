@@ -2,9 +2,10 @@
 /**
  * WooCommerce Custom Price Label
  *
- * @version 2.4.0
+ * @version 2.5.16
  * @since   2.0.0
  * @author  Algoritmika Ltd.
+ * @author  WP Wham
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
@@ -279,16 +280,18 @@ class WC_Custom_Price_Label {
 	/*
 	 * customize_price - per product.
 	 *
-	 * @version 2.4.0
-	 * @todo    remove `str_replace( 'From: ', '', $price );`
+	 * @version 2.5.16
+	 * @since   2.0.0
 	 */
 	function customize_price( $price, $options_section, $custom_label ) {
 		switch ( $options_section ) {
 			case '':
-				$price = $custom_label;
+				// Intentional raw HTML for trusted post meta.
+				$price = $custom_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				break;
 			case '_before':
-				$price = $custom_label . $price;
+				// Intentional raw HTML for trusted post meta.
+				$price = $custom_label . $price; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				break;
 			case '_between':
 				$price = apply_filters( 'alg_wc_custom_price_labels', $price, 'per_product_between', array( 'custom_label' => $custom_label ) );
@@ -297,7 +300,7 @@ class WC_Custom_Price_Label {
 				$price = apply_filters( 'alg_wc_custom_price_labels', $price, 'per_product_after', array( 'custom_label' => $custom_label ) );
 				break;
 		}
-		return str_replace( 'From: ', '', $price );
+		return $price;
 	}
 }
 
